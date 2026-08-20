@@ -1,0 +1,12 @@
+Source: lan-device-monitor
+Section: net
+Priority: optional
+Maintainer: lan-device-monitor contributors <noreply@example.invalid>
+Standards-Version: 4.6.2
+Build-Depends: cmake, g++, make
+
+Package: lan-device-monitor
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: passive Linux LAN neighbour monitor
+ Read-only command-line LAN device history utility.

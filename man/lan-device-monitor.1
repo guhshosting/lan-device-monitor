@@ -1,0 +1,68 @@
+.TH LAN-DEVICE-MONITOR 1 "August 2026" "lan-device-monitor 1.0.0" "User Commands"
+.SH NAME
+lan-device-monitor \- passively record local LAN neighbour devices
+.SH SYNOPSIS
+.B lan-device-monitor
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+A Linux-only read-only monitor that reads kernel neighbour tables. It does not send active probes, port scans, or packet captures. Use it only on networks you are authorized to monitor. A missing entry is not proof a device is absent.
+.SH COMMANDS
+.TP
+.B scan
+Perform one passive discovery and update history.
+.TP
+.B watch
+Repeat discovery until SIGINT or SIGTERM.
+.TP
+.B list
+Show known history devices.
+.TP
+.B history
+Show recorded appearance/disappearance events.
+.TP
+.B report
+Show a consolidated discovery and history report.
+.TP
+.B version
+Print the version.
+.SH OPTIONS
+.TP
+.BI --interface " NAME"
+Select an active non-loopback interface.
+.TP
+.BI --interval " SECONDS"
+Watch interval; default 30.
+.TP
+.BI --missed-scans " N"
+Grace scans before MISSING; default 3.
+.TP
+.BI --history-file " PATH"
+Override the XDG history location.
+.TP
+.BI --format " text|json|markdown"
+Select output format.
+.TP
+.BI --output " FILE"
+Write output to FILE.
+.TP
+.B --allow-large-scan
+Acknowledge a network larger than 65,536 addresses. This version still does not enumerate ranges.
+.TP
+.B --verbose
+Show discovery limitations.
+.TP
+.B --quiet
+Suppress watch status text.
+.TP
+.B --no-color
+Disable color; this version emits no ANSI color by default.
+.TP
+.BR --help , " --version"
+Show help or version.
+.SH FILES
+.I $XDG_CONFIG_HOME/lan-device-monitor/history.json
+or
+.I $HOME/.config/lan-device-monitor/history.json
+.SH EXIT STATUS
+0 success; 2 usage error; 3 network error; 4 history/output error; 5 permission error; 70 internal error.

@@ -1,0 +1,10 @@
+# Prefix,Vendor. Small offline seed data; replace/extend at build time.
+00:00:0C,Cisco Systems
+00:1A:2B,Apple, Inc.
+00:1B:63,Apple, Inc.
+00:1C:B3,Apple, Inc.
+00:50:56,VMware, Inc.
+52:54:00,QEMU virtual NIC
+00:15:5D,Microsoft Corporation
+B8:27:EB,Raspberry Pi Foundation
+DC:A6:32,Raspberry Pi Trading Ltd
